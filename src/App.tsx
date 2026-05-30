@@ -1,4 +1,4 @@
-import { Wallet } from "lucide-react"
+import { Moon, Sun, Wallet } from "lucide-react"
 
 import { CategoryPieChart } from "@/components/CategoryPieChart"
 import { HistoryPage } from "@/components/HistoryPage"
@@ -6,9 +6,11 @@ import { RecentTransactions } from "@/components/RecentTransactions"
 import { RecurringTracker } from "@/components/RecurringTracker"
 import { SummaryCards } from "@/components/SummaryCards"
 import { TransactionForm } from "@/components/TransactionForm"
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FinanceProvider, useFinance } from "@/context/FinanceContext"
 import { useFinanceCalculations } from "@/hooks/useFinanceCalculations"
+import { useTheme } from "@/hooks/useTheme"
 
 function Dashboard() {
   const { transactions } = useFinance()
@@ -26,6 +28,21 @@ function Dashboard() {
   )
 }
 
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme()
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="ml-auto"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+    >
+      {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
+    </Button>
+  )
+}
+
 function App() {
   return (
     <FinanceProvider>
@@ -36,6 +53,7 @@ function App() {
               <Wallet className="size-5" />
             </div>
             <h1 className="text-lg font-semibold tracking-tight">SpendWise</h1>
+            <ThemeToggle />
           </div>
         </header>
 
